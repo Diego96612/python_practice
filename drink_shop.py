@@ -1,17 +1,32 @@
 # 飲料店點餐系統：A 只改 A 區、B 只改 B 區，其他地方不要動。執行：python drink_shop.py
 MENU = {"紅茶": 30, "綠茶": 30, "奶茶": 45, "珍珠奶茶": 55}
-
 # ===== A 區開始（只有 A 改） =====
 def add_to_cart(cart, name, qty):
+    # 是購物車已經有的
+    # name是這次想要增加的
+    # qty是這次想要新增的商品地數量
     """品名不在 MENU → 回傳「沒有這個品項」；qty 不在 1～10 → 回傳「數量要 1～10 杯」；
     否則用 for 把 name 加進 cart 共 qty 次，回傳「已加入 {name} x {qty}」"""
-    pass  # TODO
-
+    if 0 < qty < 11:
+        if name not in MENU:
+            return "沒有這個品項" 
+        else:
+            for i in range(qty):
+                cart.append(name)
+            return f"已加入 {name} x {qty}杯"
+    else:
+        return "數量要 1～10 杯"
 def remove_item(cart, name):
     """用 while 把 cart 裡所有的 name 刪掉，回傳「刪掉 {幾} 杯 {name}」"""
-    pass  # TODO
-# ===== A 區結束 =====
-
+    if name in cart:
+        a = cart.count(name)
+        b = cart.count(name)
+        while a != 0:
+            cart.remove(name)
+            a -= 1
+        return f"刪掉 {b} 杯 {name}"
+    else:
+        return "輸入的品項未購買"
 # ===== B 區開始（只有 B 改） =====
 def checkout(cart):
     """用 for 到 MENU 查價加總；滿 500 打 8 折、滿 300 打 9 折，其他不打折（無條件捨去），回傳金額 int"""
